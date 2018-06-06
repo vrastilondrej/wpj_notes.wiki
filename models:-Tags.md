@@ -12,6 +12,8 @@ _Příklad použití:_
     description = HTMLField(_('Product/Category Description'), null=True, blank=True)
 ```
 
+***
+
 ### Choices field
 
 ```python

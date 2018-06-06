@@ -11,7 +11,12 @@ _Příklad použití:_
 ```python
     description = HTMLField(_('Product/Category Description'), null=True, blank=True)
 ```
-
+### parametry
+|      popis      |     parametr    |    příklad    |
+|:---------------:|:----------:|:-------------:|
+| maximální délka | `max_length` | `max_length=10` |
+|      blank      |   ` blank`   |   `blank=True`  |
+|       null      |   ` null`    |   `null=True`   |
 ***
 
 ### Choices field

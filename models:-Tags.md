@@ -13,7 +13,7 @@ _Příklad použití:_
 ```
 
 **Choices:**
-```Django
+```python
 PRODUCT_TYPES = (
         ('product', _('Product')),
         ('category', _('Category')),

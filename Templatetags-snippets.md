@@ -32,4 +32,19 @@ def insert_genericbox(count=5, order=None):
     return Context({'object_list': objects[0:count]})
 
 ```
+***
+* Zobrazí 5 produktů (možno vzít jen z určité kategorie)
+```python
+@register.inclusion_tag('generic/generic_box.html', takes_context=True)
+def insert_productsbox(context, count=5, order='-id', category=None, type='product'):
+    if category:
+        qs = Generic.objects.get(url=category).get_descendants()
+    else:
+        qs = Generic.objects
+    return {
+        'request': context['request'],
+        'object_list': qs.filter(type=type, visible=True).order_by(order).prefetch_related('images')[0:count]
+    }
+
+```
 

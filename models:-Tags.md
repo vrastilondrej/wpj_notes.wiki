@@ -1,4 +1,4 @@
-
+### Výčet tagů
 |     popis    | tag                 |
 |------------|---------------------|
 | textové pole | models.CharField    |
@@ -12,7 +12,8 @@ _Příklad použití:_
     description = HTMLField(_('Product/Category Description'), null=True, blank=True)
 ```
 
-**Choices:**
+### Choices field
+
 ```python
 PRODUCT_TYPES = (
         ('product', _('Product')),

@@ -3,7 +3,24 @@
 
 ```django
   <!-- bwnaradi.cz menu.html -->    
-{% if node == menuItem or node.absolute_url in menuItem.absolute_url %}
+<ul id="nav">
+	{% recursetree menu %}
+		{% if node.visible %}
+			<li class="submenu-open">
+				<div>
+				   <a class="{%if node == menuItem or node.absolute_url in menuItem.absolute_url and not node.is_leaf_node %}selected{%endif%} {%if not node.is_leaf_node%}children{%endif%}" href="{{ node.target_url }}">
+                   {{ node.title }}</a>
+               
+					{% if node == menuItem or node.absolute_url in menuItem.absolute_url %}
+                  {%if not node.is_leaf_node %}
+	                <ul>
+	                    {{ children }}
+	                </ul>
+	               {% endif %}
+	            {% endif %}
+               
+               <!-- Seznam produktů v  "sortiment" -->    
+					{% if node == menuItem or node.absolute_url in menuItem.absolute_url %}
                {% with rootMenu=menuItem|get_root:1 %}
                   {% if rootMenu.url == "sortiment" %}
                   {% load mptt_tags %}
@@ -23,4 +40,10 @@
                   {% endif %}
                {% endwith %} 
 	            {% endif %}
+                                            
+				</div>
+			</li>
+		{% endif %}
+	{% endrecursetree %}
+	</ul>
 ```

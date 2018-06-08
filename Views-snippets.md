@@ -1,5 +1,5 @@
 Generic view
-```
+```python
 class GenericCategoryView(GenericListView):
     urls = None
 
